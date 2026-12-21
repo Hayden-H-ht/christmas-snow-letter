@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1c0c08">
+<title>写给你的圣诞夜 · 一场只属于你的雪</title>
+<style>/*STYLE*/</style>
+</head>
+<body data-scene="cover">
+<svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
+ <path id="pine" d="M0 -21 L-8 -9 L-4 -9 L-13 3 L-8 2 L-17 14 L-3 12 L-3 19 L3 19 L3 12 L17 14 L8 2 L13 3 L4 -9 L8 -9Z"/>
+ <g id="flake"><path id="stem" d="M0 0V-14M-3 -11L0 -8L3 -11M-2 -6L0 -4L2 -6"/><use href="#stem" transform="rotate(60)"/><use href="#stem" transform="rotate(120)"/><use href="#stem" transform="rotate(180)"/><use href="#stem" transform="rotate(240)"/><use href="#stem" transform="rotate(300)"/></g>
+ <g id="holly" stroke="#bcad6a" stroke-width=".7"><path fill="#1a503b" d="M0 0Q13 -18 24 -18Q25 -12 39 -16Q34 -9 51 -4Q35 -4 34 5Q26 1 20 11Z"/><path d="M0 0L42 -4M22 -2L30 -10M13 0L21 6" stroke="#d7c48b" opacity=".7" fill="none"/><path d="M5 7Q19 6 28 15Q23 21 35 26Q28 23 26 29Q18 22 12 23Z" fill="#2a5035"/><path d="M30 24L8 6M35 -7L45 -22M34 -6L54 -17" stroke="#e2cc8a" fill="none"/></g>
+</defs></svg>
+<main id="world">
+ <section id="stage" aria-label="圣诞客厅">
+  <canvas id="outside" width="876" height="1752"></canvas>
+  <canvas id="mist" width="1200" height="2220"></canvas>
+  <img id="plate" alt="" draggable="false"><img id="inset" alt="" draggable="false"><div id="tint"></div>
+  <canvas id="globeSnow" width="560" height="560"></canvas>
+  <div id="globeFX" aria-hidden="true"><i></i><b></b></div>
+
+  <img id="windowDetail" alt="" draggable="false">
+  <div id="lampGlow"></div><div id="globeLight"></div>
+  <canvas id="fireCanvas" width="680" height="560"></canvas>
+  <div id="clockFX" aria-hidden="true"><i></i><b></b><em></em></div>
+  <div id="hands"><b></b><b></b><b></b></div>
+  <div id="fogTouch" aria-label="在雾面玻璃上作画"></div>
+  <img id="fir" class="scenery" alt="" draggable="false">
+  <div class="fireGlow"></div><canvas id="lights" width="1216" height="1260"></canvas>
+  <img id="toys" class="scenery" alt="" draggable="false"><img id="signDetail" alt="" draggable="false">
+  <div id="steam"></div><div id="extraSpots"></div>
+  <button id="painting" data-act="frame" aria-label="查看壁炉相框"><img id="portrait" draggable="false" alt=""><span id="mat"></span><small id="matDate"></small></button>
+  <div id="photos"></div>
+  <button id="sign" data-act="sign" aria-label="查看发光立牌"><small></small><b></b><em></em><strong></strong><span></span><small></small></button>
+  <button class="hit" id="pane" data-act="window" aria-label="到窗前看烟花"></button>
+  <button class="hit" id="star" data-act="magic" aria-label="点亮星光"></button>
+  <button class="hit" id="orb" data-act="globe" aria-label="摇一摇水晶球"></button>
+  <button class="hit" id="fireplace" data-act="fire" aria-label="聆听壁炉"></button>
+  <div id="boxes"></div><div id="paperStars"></div>
+ </section>
+</main>
+<canvas id="snow"></canvas>
+<section id="first">
+ <button id="envelope" data-act="open" aria-label="轻触火漆印，拆开你的圣诞夜">
+  <span class="seam"></span><span class="fold"></span>
+  <span class="stamp"><svg viewBox="-25 -25 50 50"><use href="#pine"/></svg>DEC 25</span>
+  <span class="post">MERRY<br>HOLIDAYS<br>12.25</span>
+  <span class="greeting">❄ &nbsp; MERRY CHRISTMAS &nbsp;·&nbsp; 12.25 &nbsp;❄</span>
+  <span class="recipient"></span>
+  <span class="ribbon"></span>
+  <svg viewBox="-60 -29 120 60" class="leaves"><use href="#holly"/><use href="#holly" transform="scale(-1 1)"/></svg>
+  <span class="wax"><svg viewBox="-24 -29 48 53"><use href="#pine"/><path d="M0 -29L1.3 -26L4 -25L1.3 -24L0 -21L-1.3 -24L-4 -25L-1.3 -26Z"/></svg></span>
+  <svg class="crystal left" viewBox="-15 -15 30 30"><use href="#flake"/></svg><svg class="crystal right" viewBox="-15 -15 30 30"><use href="#flake"/></svg>
+  <span class="touch">轻触火漆印 · 拆开你的圣诞夜</span>
+ </button>
+ <article id="letter" class="paper">
+  <small>✦ &nbsp; MERRY CHRISTMAS LETTER &nbsp;✦</small>
+  <h1></h1><p class="salute"></p><p class="words"></p><p class="from"></p>
+  <button class="primary" data-act="begin">推门进入我们的圣诞客厅</button>
+ </article>
+</section>
+<section id="intro">
+ <canvas id="particles"></canvas>
+ <div id="poem"><h2></h2><b></b><p></p></div>
+</section>
+<nav id="fast" class="bar">
+ <button data-act="begin" id="replay">↻&ensp;重播粒子树</button>
+ <button data-act="enter" id="skip">进入客厅&ensp;→</button>
+</nav>
+<section id="tools">
+ <div id="clock"><small></small><time></time></div>
+ <div class="bar" id="player"><span>♫</span><span id="track"></span><button data-act="play"></button><button data-act="nextMusic">换歌</button></div>
+ <div id="settings" class="bar"><div class="bar quality"><span>画质</span><button data-quality="0">流畅</button><button data-quality="1">高清</button><button data-quality="2">2K</button></div><div class="bar walls"><span>墙色</span><button data-wall="0" aria-label="冬青绿"></button><button data-wall="1" aria-label="玫瑰陶土"></button><button data-wall="2" aria-label="暖杏色"></button></div></div>
+ <button id="clean" data-act="clean">隐藏控件</button>
+ <div id="sectionNav" class="bar"><button data-pan="429">圣诞树</button><button data-pan="747">壁炉</button><button data-pan="1030">窗景</button></div>
+ <div id="dockWrap">
+  <div id="tray" class="bar" hidden></div>
+  <div id="dock" class="bar">
+   <button data-menu="discover" id="discover"><i>✧</i>探索</button>
+   <button data-menu="scene"><svg viewBox="-26 -26 52 52"><use href="#pine"/></svg>氛围</button>
+   <button data-menu="sound"><i>♫</i>声音</button>
+   <button data-menu="edit"><i>✦</i>定制<sup>送礼</sup></button>
+   <button data-menu="show"><i>▣</i>展示</button>
+   <button data-act="clean" aria-label="收起工具栏">⌄</button>
+  </div>
+ </div>
+</section>
+<button id="returnRoom" class="glass" data-act="back">←&ensp;返回全景</button>
+<button class="glass" id="flyAgain" data-act="sleigh">↻&ensp;再看一次</button>
+<div id="fogBar" class="bar"><button data-act="heartFog">画颗心</button><button data-act="undoFog">撤销</button><button data-act="newFog">重新起雾</button><button data-act="keepFog">收好画作</button></div>
+<button id="restore" class="glass" data-act="clean">☰</button>
+<button id="quitPreview" class="glass" data-act="exitPreview">← 退出收件人预览 · 返回编辑</button>
+<button id="newGift" class="glass" data-act="newGift">✦ 给另一位朋友制作</button>
+<div id="caption"></div><div id="toast" role="status"></div><div id="tip"></div>
+<dialog id="modal" class="paper"></dialog>
+<audio id="music" loop preload="auto"></audio>
+<script id="assets" type="application/json">ASSET_JSON</script>
+<script id="preset" type="application/json">{"gift":false}</script>
+<script>
+/*PROGRAM*/
+</script>
+</body>
+</html>
